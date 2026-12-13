@@ -201,8 +201,8 @@ export function createSkinController(deps: SkinControllerDeps): SkinController {
     if (!facet) return
     const importHooks = deps.importHooks ?? ((url: string) => import(/* @vite-ignore */ url))
     try {
-      const hooksUrl = new URL(`${apiBase}/skins/${entry.manifest.id}/hooks.mjs`, doc.baseURI).href
-      const mod = (await importHooks(hooksUrl)) as HooksModule
+      const assetBase = new URL(`${apiBase}/skins/${entry.manifest.id}`, doc.baseURI).href
+      const mod = (await importHooks(`${assetBase}/hooks.mjs`)) as HooksModule
       const factory = mod?.default
       if (typeof factory !== 'function') throw new Error('hooks.mjs must default-export defineSkinHooks()')
       const hooks = factory()
@@ -211,7 +211,7 @@ export function createSkinController(deps: SkinControllerDeps): SkinController {
       const ctx = {
         skinId: entry.manifest.id,
         scopeAttr: entry.manifest.id,
-        assetBase: `${apiBase}/skins/${entry.manifest.id}`,
+        assetBase,
         layers,
         theme: {
           get: themeGet,

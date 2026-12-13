@@ -4,6 +4,7 @@ export type SkinThemeName = 'light' | 'dark'
 export interface SkinHooksContext {
   skinId: string
   scopeAttr: string
+  /** Absolute skin URL without a trailing slash, safe in CSS url() values. */
   assetBase: string
   layers: {
     background: HTMLElement

@@ -420,17 +420,21 @@ describe('skin controller', () => {
     expect(errors.some((m) => m.includes('hooks failed'))).toBe(true)
   })
 
-  it('user on a sub-path mount gets hooks.mjs imported from an absolute URL, not a bare specifier (issue #109)', async () => {
-    const importHooks = vi.fn(async () => ({ default: () => ({ apply() {} }) }))
+  it.each(['/', '/dsh/'])('resolves hooks and CSS assets against the document mounted at %s', async (mount) => {
+    const apply = vi.fn()
+    const importHooks = vi.fn(async () => ({ default: () => ({ apply }) }))
     const { controller, errors } = harness({ importHooks })
     const baseEl = document.createElement('base')
-    baseEl.href = 'http://127.0.0.1:3080/app/'
+    baseEl.href = `http://127.0.0.1:3080${mount}`
     document.head.appendChild(baseEl)
 
     await controller.switchTo('hooked', hookedEntry)
 
-    expect(importHooks).toHaveBeenCalledWith('http://127.0.0.1:3080/app/api/skin-center/v2/skins/hooked/hooks.mjs')
+    const expectedBase = `${baseEl.href}api/skin-center/v2/skins/hooked`
+    expect(importHooks).toHaveBeenCalledWith(`${expectedBase}/hooks.mjs`)
+    expect(apply).toHaveBeenCalledWith(expect.objectContaining({ assetBase: expectedBase }))
     expect(errors).toEqual([])
+    controller.shutdown()
   })
 
   it('hooks onCleanup runs on the next switch', async () => {
