@@ -641,6 +641,8 @@ body[data-dsh-skin-center] .switch {
   padding: 2px;
   border: 1px solid var(--dsw-alias-border-l3, #cbd5e1);
   border-radius: 999px;
+  /* The theme applies a global superellipse corner-shape; this switch stays a pill. */
+  corner-shape: round;
   background: var(--dsw-alias-bg-layer-3, #e2e8f0);
   cursor: pointer;
   transition: background 120ms ease, border-color 120ms ease;
@@ -661,6 +663,7 @@ body[data-dsh-skin-center] .switchThumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
+  corner-shape: round;
   background: var(--dsw-alias-label-primary-foreground, #ffffff);
   box-shadow: 0 0 0 1px var(--dsw-alias-border-l4, rgb(15 23 42 / 0.12));
   transform: translateX(0);

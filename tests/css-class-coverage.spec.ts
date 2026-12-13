@@ -35,6 +35,15 @@ function referencedClasses(): Map<string, string> {
 }
 
 describe('skin-center CSS module coverage', () => {
+  it('user sees the enable switch rail and thumb round under the theme superellipse', () => {
+    // Given the theme applies a global superellipse corner-shape
+    // When the skin center renders its enable switch
+    // Then both the rail and thumb opt back into round corners
+    const css = readFileSync(STYLESHEET, 'utf8')
+    expect(css).toMatch(/body\[data-dsh-skin-center\] \.switch \{[^}]*corner-shape: round;/s)
+    expect(css).toMatch(/body\[data-dsh-skin-center\] \.switchThumb \{[^}]*corner-shape: round;/s)
+  })
+
   it('defines every class the client components reference', () => {
     // Given the stylesheet's class definitions and the component references
     const defined = definedClasses()
